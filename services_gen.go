@@ -7721,8 +7721,10 @@ type WesternService struct {
 
 // WesternFirdariaParams contains the inputs for GET /v1/western/firdaria.
 type WesternFirdariaParams struct {
-	BirthDate string
-	RefDate   string
+	BirthDate        string
+	RefDate          string
+	Diurnal          *bool
+	IncludeAllMajors *bool
 }
 
 // Firdaria calls GET /v1/western/firdaria.
@@ -7731,6 +7733,12 @@ func (s WesternService) Firdaria(ctx context.Context, p WesternFirdariaParams) (
 	query.Set("birth_date", p.BirthDate)
 	if p.RefDate != "" {
 		query.Set("ref_date", p.RefDate)
+	}
+	if p.Diurnal != nil {
+		query.Set("diurnal", strconv.FormatBool(*p.Diurnal))
+	}
+	if p.IncludeAllMajors != nil {
+		query.Set("include_all_majors", strconv.FormatBool(*p.IncludeAllMajors))
 	}
 	return s.client.Get(ctx, "/v1/western/firdaria", query)
 }
@@ -10155,9 +10163,10 @@ type WesternZodiacalReleasingService struct {
 
 // WesternZodiacalReleasingFortuneParams contains the inputs for GET /v1/western/zodiacal-releasing/fortune.
 type WesternZodiacalReleasingFortuneParams struct {
-	BirthDate string
-	LotSign   string
-	RefDate   string
+	BirthDate    string
+	LotSign      string
+	RefDate      string
+	IncludeAllL1 *bool
 }
 
 // Fortune calls GET /v1/western/zodiacal-releasing/fortune.
@@ -10168,14 +10177,19 @@ func (s WesternZodiacalReleasingService) Fortune(ctx context.Context, p WesternZ
 	if p.RefDate != "" {
 		query.Set("ref_date", p.RefDate)
 	}
+	if p.IncludeAllL1 != nil {
+		query.Set("include_all_l1", strconv.FormatBool(*p.IncludeAllL1))
+	}
 	return s.client.Get(ctx, "/v1/western/zodiacal-releasing/fortune", query)
 }
 
 // WesternZodiacalReleasingSpiritParams contains the inputs for GET /v1/western/zodiacal-releasing/spirit.
 type WesternZodiacalReleasingSpiritParams struct {
-	BirthDate string
-	LotSign   string
-	RefDate   string
+	BirthDate    string
+	LotSign      string
+	RefDate      string
+	IncludeAllL1 *bool
+	FortuneSign  string
 }
 
 // Spirit calls GET /v1/western/zodiacal-releasing/spirit.
@@ -10185,6 +10199,12 @@ func (s WesternZodiacalReleasingService) Spirit(ctx context.Context, p WesternZo
 	query.Set("lot_sign", p.LotSign)
 	if p.RefDate != "" {
 		query.Set("ref_date", p.RefDate)
+	}
+	if p.IncludeAllL1 != nil {
+		query.Set("include_all_l1", strconv.FormatBool(*p.IncludeAllL1))
+	}
+	if p.FortuneSign != "" {
+		query.Set("fortune_sign", p.FortuneSign)
 	}
 	return s.client.Get(ctx, "/v1/western/zodiacal-releasing/spirit", query)
 }
