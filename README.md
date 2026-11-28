@@ -2,14 +2,14 @@
 
 Go client for the [LifeAstroAPI](https://lifeastroapi.com/) Vedic and Western astrology and Hindu calendar REST API. Requires Go 1.22 or newer. The HTTP client uses the Go standard library.
 
-The SDK provides named methods for the 322 endpoints in the website catalog, plus a shortcut for the D9 divisional chart. It includes Panchang, charts, matching, dashas, festivals, reports, transits, Western astrology and other services. Request inputs are typed. Decode JSON into a Go struct you own or use the response body directly.
+The SDK provides named methods for the 333 endpoints in the website catalog, plus a shortcut for the D9 divisional chart. It includes Panchang, charts, matching, dashas, festivals, reports, transits, Western astrology and other services. Request inputs are typed. Decode JSON into a Go struct you own or use the response body directly.
 
 ## Install
 
 After the GitHub module and its version tag are published:
 
 ```sh
-go get github.com/ayanshulife/lifeastroapi-go@v1.0.0
+go get github.com/ayanshulife/lifeastroapi-go@v1.1.0
 ```
 
 To run the quickstart from a local checkout, set `LIFEASTRO_API_KEY` in your environment and run:

@@ -288,6 +288,100 @@ type ChartService struct {
 	client *Client
 }
 
+// ChartArgalaParams contains the inputs for GET /v1/chart/argala.
+type ChartArgalaParams struct {
+	Lat                  float64
+	Lon                  float64
+	Date                 string
+	Time                 string
+	TZ                   string
+	Ayanamsa             string
+	HouseSystem          string
+	House                *int
+	IncludeEighth        *bool
+	NodeReversal         string
+	VipareetaMinMalefics *int
+	Lang                 Language
+}
+
+// Argala calls GET /v1/chart/argala.
+func (s ChartService) Argala(ctx context.Context, p ChartArgalaParams) (*Response, error) {
+	query := make(url.Values)
+	query.Set("lat", strconv.FormatFloat(p.Lat, 'f', -1, 64))
+	query.Set("lon", strconv.FormatFloat(p.Lon, 'f', -1, 64))
+	query.Set("date", p.Date)
+	query.Set("time", p.Time)
+	query.Set("tz", p.TZ)
+	if p.Ayanamsa != "" {
+		query.Set("ayanamsa", p.Ayanamsa)
+	}
+	if p.HouseSystem != "" {
+		query.Set("house_system", p.HouseSystem)
+	}
+	if p.House != nil {
+		query.Set("house", strconv.Itoa(*p.House))
+	}
+	if p.IncludeEighth != nil {
+		query.Set("include_eighth", strconv.FormatBool(*p.IncludeEighth))
+	}
+	if p.NodeReversal != "" {
+		query.Set("node_reversal", p.NodeReversal)
+	}
+	if p.VipareetaMinMalefics != nil {
+		query.Set("vipareeta_min_malefics", strconv.Itoa(*p.VipareetaMinMalefics))
+	}
+	if p.Lang != "" {
+		query.Set("lang", string(p.Lang))
+		query.Set("locale", string(p.Lang))
+	}
+	return s.client.Get(ctx, "/v1/chart/argala", query)
+}
+
+// ChartArudhaPadasParams contains the inputs for GET /v1/chart/arudha-padas.
+type ChartArudhaPadasParams struct {
+	Lat          float64
+	Lon          float64
+	Date         string
+	Time         string
+	TZ           string
+	Ayanamsa     string
+	HouseSystem  string
+	Exception    string
+	ScorpioLord  string
+	AquariusLord string
+	Lang         Language
+}
+
+// ArudhaPadas calls GET /v1/chart/arudha-padas.
+func (s ChartService) ArudhaPadas(ctx context.Context, p ChartArudhaPadasParams) (*Response, error) {
+	query := make(url.Values)
+	query.Set("lat", strconv.FormatFloat(p.Lat, 'f', -1, 64))
+	query.Set("lon", strconv.FormatFloat(p.Lon, 'f', -1, 64))
+	query.Set("date", p.Date)
+	query.Set("time", p.Time)
+	query.Set("tz", p.TZ)
+	if p.Ayanamsa != "" {
+		query.Set("ayanamsa", p.Ayanamsa)
+	}
+	if p.HouseSystem != "" {
+		query.Set("house_system", p.HouseSystem)
+	}
+	if p.Exception != "" {
+		query.Set("exception", p.Exception)
+	}
+	if p.ScorpioLord != "" {
+		query.Set("scorpio_lord", p.ScorpioLord)
+	}
+	if p.AquariusLord != "" {
+		query.Set("aquarius_lord", p.AquariusLord)
+	}
+	if p.Lang != "" {
+		query.Set("lang", string(p.Lang))
+		query.Set("locale", string(p.Lang))
+	}
+	return s.client.Get(ctx, "/v1/chart/arudha-padas", query)
+}
+
 // ChartAscendantParams contains the inputs for GET /v1/chart/ascendant.
 type ChartAscendantParams struct {
 	Lat         float64
@@ -1150,6 +1244,51 @@ func (s ChartService) ShadbalaComponent(ctx context.Context, p ChartShadbalaComp
 	return s.client.Get(ctx, path, query)
 }
 
+// ChartUpapadaParams contains the inputs for GET /v1/chart/upapada.
+type ChartUpapadaParams struct {
+	Lat          float64
+	Lon          float64
+	Date         string
+	Time         string
+	TZ           string
+	Ayanamsa     string
+	HouseSystem  string
+	Exception    string
+	ScorpioLord  string
+	AquariusLord string
+	Lang         Language
+}
+
+// Upapada calls GET /v1/chart/upapada.
+func (s ChartService) Upapada(ctx context.Context, p ChartUpapadaParams) (*Response, error) {
+	query := make(url.Values)
+	query.Set("lat", strconv.FormatFloat(p.Lat, 'f', -1, 64))
+	query.Set("lon", strconv.FormatFloat(p.Lon, 'f', -1, 64))
+	query.Set("date", p.Date)
+	query.Set("time", p.Time)
+	query.Set("tz", p.TZ)
+	if p.Ayanamsa != "" {
+		query.Set("ayanamsa", p.Ayanamsa)
+	}
+	if p.HouseSystem != "" {
+		query.Set("house_system", p.HouseSystem)
+	}
+	if p.Exception != "" {
+		query.Set("exception", p.Exception)
+	}
+	if p.ScorpioLord != "" {
+		query.Set("scorpio_lord", p.ScorpioLord)
+	}
+	if p.AquariusLord != "" {
+		query.Set("aquarius_lord", p.AquariusLord)
+	}
+	if p.Lang != "" {
+		query.Set("lang", string(p.Lang))
+		query.Set("locale", string(p.Lang))
+	}
+	return s.client.Get(ctx, "/v1/chart/upapada", query)
+}
+
 // ChartYogasParams contains the inputs for GET /v1/chart/yogas.
 type ChartYogasParams struct {
 	Lat         float64
@@ -1189,6 +1328,96 @@ func (s ChartService) Yogas(ctx context.Context, p ChartYogasParams) (*Response,
 // DashaService groups LifeAstroAPI endpoints.
 type DashaService struct {
 	client *Client
+}
+
+// DashaAshtottariParams contains the inputs for GET /v1/dasha/ashtottari.
+type DashaAshtottariParams struct {
+	Lat         float64
+	Lon         float64
+	Date        string
+	Time        string
+	TZ          string
+	Ayanamsa    string
+	HouseSystem string
+	Depth       *int
+	Scheme      *int
+	AntarStart  string
+	Lang        Language
+}
+
+// Ashtottari calls GET /v1/dasha/ashtottari.
+func (s DashaService) Ashtottari(ctx context.Context, p DashaAshtottariParams) (*Response, error) {
+	query := make(url.Values)
+	query.Set("lat", strconv.FormatFloat(p.Lat, 'f', -1, 64))
+	query.Set("lon", strconv.FormatFloat(p.Lon, 'f', -1, 64))
+	query.Set("date", p.Date)
+	query.Set("time", p.Time)
+	query.Set("tz", p.TZ)
+	if p.Ayanamsa != "" {
+		query.Set("ayanamsa", p.Ayanamsa)
+	}
+	if p.HouseSystem != "" {
+		query.Set("house_system", p.HouseSystem)
+	}
+	if p.Depth != nil {
+		query.Set("depth", strconv.Itoa(*p.Depth))
+	}
+	if p.Scheme != nil {
+		query.Set("scheme", strconv.Itoa(*p.Scheme))
+	}
+	if p.AntarStart != "" {
+		query.Set("antar_start", p.AntarStart)
+	}
+	if p.Lang != "" {
+		query.Set("lang", string(p.Lang))
+		query.Set("locale", string(p.Lang))
+	}
+	return s.client.Get(ctx, "/v1/dasha/ashtottari", query)
+}
+
+// DashaAshtottariCurrentParams contains the inputs for GET /v1/dasha/ashtottari/current.
+type DashaAshtottariCurrentParams struct {
+	Lat         float64
+	Lon         float64
+	Date        string
+	Time        string
+	TZ          string
+	Ayanamsa    string
+	HouseSystem string
+	At          string
+	Scheme      *int
+	AntarStart  string
+	Lang        Language
+}
+
+// AshtottariCurrent calls GET /v1/dasha/ashtottari/current.
+func (s DashaService) AshtottariCurrent(ctx context.Context, p DashaAshtottariCurrentParams) (*Response, error) {
+	query := make(url.Values)
+	query.Set("lat", strconv.FormatFloat(p.Lat, 'f', -1, 64))
+	query.Set("lon", strconv.FormatFloat(p.Lon, 'f', -1, 64))
+	query.Set("date", p.Date)
+	query.Set("time", p.Time)
+	query.Set("tz", p.TZ)
+	if p.Ayanamsa != "" {
+		query.Set("ayanamsa", p.Ayanamsa)
+	}
+	if p.HouseSystem != "" {
+		query.Set("house_system", p.HouseSystem)
+	}
+	if p.At != "" {
+		query.Set("at", p.At)
+	}
+	if p.Scheme != nil {
+		query.Set("scheme", strconv.Itoa(*p.Scheme))
+	}
+	if p.AntarStart != "" {
+		query.Set("antar_start", p.AntarStart)
+	}
+	if p.Lang != "" {
+		query.Set("lang", string(p.Lang))
+		query.Set("locale", string(p.Lang))
+	}
+	return s.client.Get(ctx, "/v1/dasha/ashtottari/current", query)
 }
 
 // DashaCharParams contains the inputs for GET /v1/dasha/char.
@@ -2713,6 +2942,50 @@ type MuhurtaService struct {
 	client *Client
 }
 
+// MuhurtaAnnaprashanParams contains the inputs for GET /v1/muhurta/annaprashan.
+type MuhurtaAnnaprashanParams struct {
+	Lat       float64
+	Lon       float64
+	TZ        string
+	Date      string
+	Time      string
+	Ayanamsa  string
+	BirthDate string
+	Sex       string
+	Lang      Language
+}
+
+// Annaprashan calls GET /v1/muhurta/annaprashan.
+func (s MuhurtaService) Annaprashan(ctx context.Context, p MuhurtaAnnaprashanParams) (*Response, error) {
+	query := make(url.Values)
+	query.Set("lat", strconv.FormatFloat(p.Lat, 'f', -1, 64))
+	query.Set("lon", strconv.FormatFloat(p.Lon, 'f', -1, 64))
+	query.Set("tz", p.TZ)
+	if p.Date != "" {
+		query.Set("date", p.Date)
+	}
+	if p.Time != "" {
+		query.Set("time", p.Time)
+	}
+	if p.Ayanamsa != "" {
+		query.Set("ayanamsa", p.Ayanamsa)
+	}
+	if p.BirthDate != "" {
+		query.Set("birth_date", p.BirthDate)
+	}
+	if p.Sex != "" {
+		query.Set("sex", p.Sex)
+	}
+	if p.Lang != "" {
+		query.Set("lang", string(p.Lang))
+		query.Set("locale", string(p.Lang))
+	}
+	if query.Get("date") == "" {
+		query.Set("date", todayIn(query.Get("tz")))
+	}
+	return s.client.Get(ctx, "/v1/muhurta/annaprashan", query)
+}
+
 // MuhurtaBestTimeParams contains the inputs for GET /v1/muhurta/best-time.
 type MuhurtaBestTimeParams struct {
 	Lat       float64
@@ -2725,6 +2998,7 @@ type MuhurtaBestTimeParams struct {
 	BirthDate string
 	Ayanamsa  string
 	Lang      Language
+	Direction string
 }
 
 // BestTime calls GET /v1/muhurta/best-time.
@@ -2751,7 +3025,46 @@ func (s MuhurtaService) BestTime(ctx context.Context, p MuhurtaBestTimeParams) (
 		query.Set("lang", string(p.Lang))
 		query.Set("locale", string(p.Lang))
 	}
+	if p.Direction != "" {
+		query.Set("direction", p.Direction)
+	}
 	return s.client.Get(ctx, "/v1/muhurta/best-time", query)
+}
+
+// MuhurtaBhoomiPujanParams contains the inputs for GET /v1/muhurta/bhoomi-pujan.
+type MuhurtaBhoomiPujanParams struct {
+	Lat      float64
+	Lon      float64
+	TZ       string
+	Date     string
+	Time     string
+	Ayanamsa string
+	Lang     Language
+}
+
+// BhoomiPujan calls GET /v1/muhurta/bhoomi-pujan.
+func (s MuhurtaService) BhoomiPujan(ctx context.Context, p MuhurtaBhoomiPujanParams) (*Response, error) {
+	query := make(url.Values)
+	query.Set("lat", strconv.FormatFloat(p.Lat, 'f', -1, 64))
+	query.Set("lon", strconv.FormatFloat(p.Lon, 'f', -1, 64))
+	query.Set("tz", p.TZ)
+	if p.Date != "" {
+		query.Set("date", p.Date)
+	}
+	if p.Time != "" {
+		query.Set("time", p.Time)
+	}
+	if p.Ayanamsa != "" {
+		query.Set("ayanamsa", p.Ayanamsa)
+	}
+	if p.Lang != "" {
+		query.Set("lang", string(p.Lang))
+		query.Set("locale", string(p.Lang))
+	}
+	if query.Get("date") == "" {
+		query.Set("date", todayIn(query.Get("tz")))
+	}
+	return s.client.Get(ctx, "/v1/muhurta/bhoomi-pujan", query)
 }
 
 // MuhurtaChandraBalaParams contains the inputs for GET /v1/muhurta/chandra-bala.
@@ -2818,6 +3131,46 @@ func (s MuhurtaService) GrahaPravesh(ctx context.Context, p MuhurtaGrahaPraveshP
 		query.Set("date", todayIn(query.Get("tz")))
 	}
 	return s.client.Get(ctx, "/v1/muhurta/graha-pravesh", query)
+}
+
+// MuhurtaKarnavedhaParams contains the inputs for GET /v1/muhurta/karnavedha.
+type MuhurtaKarnavedhaParams struct {
+	Lat       float64
+	Lon       float64
+	TZ        string
+	Date      string
+	Time      string
+	Ayanamsa  string
+	BirthDate string
+	Lang      Language
+}
+
+// Karnavedha calls GET /v1/muhurta/karnavedha.
+func (s MuhurtaService) Karnavedha(ctx context.Context, p MuhurtaKarnavedhaParams) (*Response, error) {
+	query := make(url.Values)
+	query.Set("lat", strconv.FormatFloat(p.Lat, 'f', -1, 64))
+	query.Set("lon", strconv.FormatFloat(p.Lon, 'f', -1, 64))
+	query.Set("tz", p.TZ)
+	if p.Date != "" {
+		query.Set("date", p.Date)
+	}
+	if p.Time != "" {
+		query.Set("time", p.Time)
+	}
+	if p.Ayanamsa != "" {
+		query.Set("ayanamsa", p.Ayanamsa)
+	}
+	if p.BirthDate != "" {
+		query.Set("birth_date", p.BirthDate)
+	}
+	if p.Lang != "" {
+		query.Set("lang", string(p.Lang))
+		query.Set("locale", string(p.Lang))
+	}
+	if query.Get("date") == "" {
+		query.Set("date", todayIn(query.Get("tz")))
+	}
+	return s.client.Get(ctx, "/v1/muhurta/karnavedha", query)
 }
 
 // MuhurtaNaamkaranParams contains the inputs for GET /v1/muhurta/naamkaran.
@@ -2994,6 +3347,118 @@ func (s MuhurtaService) TaraBala(ctx context.Context, p MuhurtaTaraBalaParams) (
 		query.Set("house_system", p.HouseSystem)
 	}
 	return s.client.Get(ctx, "/v1/muhurta/tara-bala", query)
+}
+
+// MuhurtaUpanayanParams contains the inputs for GET /v1/muhurta/upanayan.
+type MuhurtaUpanayanParams struct {
+	Lat      float64
+	Lon      float64
+	TZ       string
+	Date     string
+	Time     string
+	Ayanamsa string
+	Lang     Language
+}
+
+// Upanayan calls GET /v1/muhurta/upanayan.
+func (s MuhurtaService) Upanayan(ctx context.Context, p MuhurtaUpanayanParams) (*Response, error) {
+	query := make(url.Values)
+	query.Set("lat", strconv.FormatFloat(p.Lat, 'f', -1, 64))
+	query.Set("lon", strconv.FormatFloat(p.Lon, 'f', -1, 64))
+	query.Set("tz", p.TZ)
+	if p.Date != "" {
+		query.Set("date", p.Date)
+	}
+	if p.Time != "" {
+		query.Set("time", p.Time)
+	}
+	if p.Ayanamsa != "" {
+		query.Set("ayanamsa", p.Ayanamsa)
+	}
+	if p.Lang != "" {
+		query.Set("lang", string(p.Lang))
+		query.Set("locale", string(p.Lang))
+	}
+	if query.Get("date") == "" {
+		query.Set("date", todayIn(query.Get("tz")))
+	}
+	return s.client.Get(ctx, "/v1/muhurta/upanayan", query)
+}
+
+// MuhurtaVahanParams contains the inputs for GET /v1/muhurta/vahan.
+type MuhurtaVahanParams struct {
+	Lat      float64
+	Lon      float64
+	TZ       string
+	Date     string
+	Time     string
+	Ayanamsa string
+	Lang     Language
+}
+
+// Vahan calls GET /v1/muhurta/vahan.
+func (s MuhurtaService) Vahan(ctx context.Context, p MuhurtaVahanParams) (*Response, error) {
+	query := make(url.Values)
+	query.Set("lat", strconv.FormatFloat(p.Lat, 'f', -1, 64))
+	query.Set("lon", strconv.FormatFloat(p.Lon, 'f', -1, 64))
+	query.Set("tz", p.TZ)
+	if p.Date != "" {
+		query.Set("date", p.Date)
+	}
+	if p.Time != "" {
+		query.Set("time", p.Time)
+	}
+	if p.Ayanamsa != "" {
+		query.Set("ayanamsa", p.Ayanamsa)
+	}
+	if p.Lang != "" {
+		query.Set("lang", string(p.Lang))
+		query.Set("locale", string(p.Lang))
+	}
+	if query.Get("date") == "" {
+		query.Set("date", todayIn(query.Get("tz")))
+	}
+	return s.client.Get(ctx, "/v1/muhurta/vahan", query)
+}
+
+// MuhurtaVidyarambhParams contains the inputs for GET /v1/muhurta/vidyarambh.
+type MuhurtaVidyarambhParams struct {
+	Lat       float64
+	Lon       float64
+	TZ        string
+	Date      string
+	Time      string
+	Ayanamsa  string
+	BirthDate string
+	Lang      Language
+}
+
+// Vidyarambh calls GET /v1/muhurta/vidyarambh.
+func (s MuhurtaService) Vidyarambh(ctx context.Context, p MuhurtaVidyarambhParams) (*Response, error) {
+	query := make(url.Values)
+	query.Set("lat", strconv.FormatFloat(p.Lat, 'f', -1, 64))
+	query.Set("lon", strconv.FormatFloat(p.Lon, 'f', -1, 64))
+	query.Set("tz", p.TZ)
+	if p.Date != "" {
+		query.Set("date", p.Date)
+	}
+	if p.Time != "" {
+		query.Set("time", p.Time)
+	}
+	if p.Ayanamsa != "" {
+		query.Set("ayanamsa", p.Ayanamsa)
+	}
+	if p.BirthDate != "" {
+		query.Set("birth_date", p.BirthDate)
+	}
+	if p.Lang != "" {
+		query.Set("lang", string(p.Lang))
+		query.Set("locale", string(p.Lang))
+	}
+	if query.Get("date") == "" {
+		query.Set("date", todayIn(query.Get("tz")))
+	}
+	return s.client.Get(ctx, "/v1/muhurta/vidyarambh", query)
 }
 
 // MuhurtaVivahParams contains the inputs for GET /v1/muhurta/vivah.
