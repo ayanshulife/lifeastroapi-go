@@ -11,6 +11,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"strings"
 	"testing"
 
 	"github.com/ayanshulife/lifeastroapi-go/pdf"
@@ -155,4 +156,29 @@ func TestChromeBrihad(t *testing.T) {
 		return
 	}
 	t.Fatal("missing Brihad test fixture")
+}
+
+func TestBrihadChartSymbols(t *testing.T) {
+	report := []byte(`{"Locale":"hi","Ascendant":{"sign":"Aquarius"},
+"Planets":[{"name":"Jupiter","house_num":6,"retro":true,"vargottama":true,"dignity":"exalted"},
+{"name":"Mercury","house_num":10,"combust":true,"dignity":"debilitated"},{"name":"Sun","house_num":10}],
+"DivisionalCharts":[{"varga":"D9","name":"Navamsa","lagna_sign":"Leo",
+"planets":[{"name":"Jupiter","sign":"Cancer","house":12,"retro":true,"vargottama":true,"dignity":"exalted"}]}]}`)
+	html, err := pdf.RenderHTML(pdf.KundliBrihad, report, pdf.Branding{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{
+		`>गु<tspan font-size="125%">*□↑</tspan></tspan>`,
+		`>बु<tspan font-size="125%">^↓</tspan></tspan>`,
+		`>सू</tspan>`,
+		`<div class="chart-legend" style="text-align:center;font-size:8.5pt;color:#5a5a5a;margin:1mm 0 2mm;">* वक्री   ^ अस्त   □ वर्गोत्तम   ↑ उच्च   ↓ नीच</div>`,
+	} {
+		if !strings.Contains(html, want) {
+			t.Errorf("Brihad HTML is missing %s", want)
+		}
+	}
+	if n := strings.Count(html, `class="chart-legend"`); n != 2 {
+		t.Errorf("chart legends = %d, want 2 (charts row and the D9 block)", n)
+	}
 }

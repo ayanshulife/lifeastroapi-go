@@ -16,7 +16,7 @@ import (
 )
 
 const (
-	Version          = "1.2.0"
+	Version          = "1.3.0"
 	DefaultBaseURL   = "https://api.lifeastroapi.com"
 	maxResponseBytes = 32 << 20
 )

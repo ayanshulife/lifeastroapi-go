@@ -687,6 +687,7 @@ type ChartDivisionalParams struct {
 	TZ          string
 	Ayanamsa    string
 	HouseSystem string
+	Reference   string
 	Lang        Language
 }
 
@@ -705,6 +706,9 @@ func (s ChartService) Divisional(ctx context.Context, p ChartDivisionalParams) (
 	}
 	if p.HouseSystem != "" {
 		query.Set("house_system", p.HouseSystem)
+	}
+	if p.Reference != "" {
+		query.Set("reference", p.Reference)
 	}
 	if p.Lang != "" {
 		query.Set("lang", string(p.Lang))
@@ -1042,6 +1046,7 @@ type ChartNavamsaParams struct {
 	TZ          string
 	Ayanamsa    string
 	HouseSystem string
+	Reference   string
 	Lang        Language
 }
 
@@ -1058,6 +1063,9 @@ func (s ChartService) Navamsa(ctx context.Context, p ChartNavamsaParams) (*Respo
 	}
 	if p.HouseSystem != "" {
 		query.Set("house_system", p.HouseSystem)
+	}
+	if p.Reference != "" {
+		query.Set("reference", p.Reference)
 	}
 	if p.Lang != "" {
 		query.Set("lang", string(p.Lang))
