@@ -9,7 +9,7 @@ The SDK provides named methods for the 333 endpoints in the website catalog, plu
 After the GitHub module and its version tag are published:
 
 ```sh
-go get github.com/ayanshulife/lifeastroapi-go@v1.3.0
+go get github.com/ayanshulife/lifeastroapi-go@v1.4.0
 ```
 
 To run the quickstart from a local checkout, set `LIFEASTRO_API_KEY` in your environment and run:

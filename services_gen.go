@@ -972,6 +972,7 @@ type ChartKundliFactsParams struct {
 	Include     string
 	Gender      string
 	Lang        Language
+	Reference   string
 }
 
 // KundliFacts calls GET /v1/chart/kundli-facts.
@@ -1000,6 +1001,9 @@ func (s ChartService) KundliFacts(ctx context.Context, p ChartKundliFactsParams)
 	if p.Lang != "" {
 		query.Set("lang", string(p.Lang))
 		query.Set("locale", string(p.Lang))
+	}
+	if p.Reference != "" {
+		query.Set("reference", p.Reference)
 	}
 	return s.client.Get(ctx, "/v1/chart/kundli-facts", query)
 }

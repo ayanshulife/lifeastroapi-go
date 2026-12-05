@@ -10,6 +10,29 @@ import (
 	"time"
 )
 
+func TestKundliFactsVargaReference(t *testing.T) {
+	requests := make(chan url.Values, 1)
+	c := localClient(t, func(w http.ResponseWriter, r *http.Request) {
+		requests <- r.URL.Query()
+		io.WriteString(w, "{}")
+	}, 0)
+	params := ChartKundliFactsParams{Date: "1990-01-15", Time: "10:30", TZ: "Asia/Kolkata"}
+	if _, err := c.Chart.KundliFacts(context.Background(), params); err != nil {
+		t.Fatal(err)
+	}
+	if q := <-requests; q.Has("reference") {
+		t.Errorf("default request unexpectedly sent reference: %v", q)
+	}
+	params.Include, params.Vargas, params.Reference = "varga_charts", "D9,D10", "moon"
+	if _, err := c.Chart.KundliFacts(context.Background(), params); err != nil {
+		t.Fatal(err)
+	}
+	q := <-requests
+	if q.Get("include") != "varga_charts" || q.Get("vargas") != "D9,D10" || q.Get("reference") != "moon" {
+		t.Errorf("varga chart query = %v", q)
+	}
+}
+
 func TestTransitWindowsPreservesMissingCoordinates(t *testing.T) {
 	requests := make(chan url.Values, 1)
 	c := localClient(t, func(w http.ResponseWriter, r *http.Request) {
